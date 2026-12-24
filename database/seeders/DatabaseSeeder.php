@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             AuthorSeeder::class,
             PublisherSeeder::class,
+            BookSeeder::class,
+            BookCopySeeder::class,
         ]);
     }
 }

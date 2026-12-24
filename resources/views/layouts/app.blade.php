@@ -202,6 +202,22 @@
                                     <span>Penerbit</span>
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('books.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('books.*') ? 'active' : '' }}"
+                                    data-nav="Data Buku">
+                                    <i class="fa-solid fa-book"></i>
+                                    <span>Data Buku</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('book-copies.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('book-copies.*') ? 'active' : '' }}"
+                                    data-nav="Eksemplar Buku">
+                                    <i class="fa-solid fa-barcode"></i>
+                                    <span>Eksemplar Buku</span>
+                                </a>
+                            </li>
                         @endif
 
                     </ul>

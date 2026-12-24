@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\BookCopyController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PublisherController;
@@ -26,6 +28,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('/categories', CategoryController::class);
         Route::resource('/authors', AuthorController::class);
         Route::resource('/publishers', PublisherController::class);
+        Route::resource('/books', BookController::class);
+        Route::resource('/book-copies', BookCopyController::class);
         Route::get('/setting', [SettingController::class, 'index'])->name('setting.index');
         Route::put('/setting', [SettingController::class, 'update'])->name('setting.update');
     });
