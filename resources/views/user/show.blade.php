@@ -19,7 +19,17 @@
                 <tr>
                     <th class="text-muted fw-medium">Role</th>
                     <td>:</td>
-                    <td class="fw-bold">{{ $user->role }}</td>
+                    <td class="fw-bold">
+                        @if ($user->role === 'Admin')
+                            <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                {{ $user->role }}
+                            </span>
+                        @else
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                                {{ $user->role }}
+                            </span>
+                        @endif
+                    </td>
                 </tr>
                 <tr>
                     <th class="text-muted fw-medium">Dibuat Pada</th>

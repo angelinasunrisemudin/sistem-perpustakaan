@@ -161,15 +161,15 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
-                        <li>
-                            <a href="{{ route('setting.index') }}"
-                                class="nav-link-item {{ request()->routeIs('setting.*') ? 'active' : '' }}"
-                                data-nav="Setting">
-                                <i class="fa-solid fa-gear"></i>
-                                <span>Setting</span>
-                            </a>
-                        </li>
-                        @if (auth()->user()?->role === 'Superadmin')
+                        @if (auth()->user()?->role === 'Admin')
+                            <li>
+                                <a href="{{ route('setting.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('setting.*') ? 'active' : '' }}"
+                                    data-nav="Setting">
+                                    <i class="fa-solid fa-gear"></i>
+                                    <span>Setting</span>
+                                </a>
+                            </li>
                             <li>
                                 <a href="{{ route('user.index') }}"
                                     class="nav-link-item {{ request()->routeIs('user.*') ? 'active' : '' }}"

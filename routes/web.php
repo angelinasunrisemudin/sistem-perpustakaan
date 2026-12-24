@@ -18,12 +18,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/edit', [DashboardController::class, 'edit'])->name('dashboard.edit');
     Route::put('/dashboard/edit', [DashboardController::class, 'update'])->name('dashboard.update');
 
-    Route::middleware('role:Superadmin')->group(function () {
+    Route::middleware('role:Admin')->group(function () {
         Route::resource('/user', UserController::class);
+        Route::get('/setting', [SettingController::class, 'index'])->name('setting.index');
+        Route::put('/setting', [SettingController::class, 'update'])->name('setting.update');
     });
-
-    Route::get('/setting', [SettingController::class, 'index'])->name('setting.index');
-    Route::put('/setting', [SettingController::class, 'update'])->name('setting.update');
 
     Route::post('/switch-user', [AuthController::class, 'switchUser'])->name('switch-user');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

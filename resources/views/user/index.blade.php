@@ -31,7 +31,17 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
-                            <td>{{ $user->role }}</td>
+                            <td>
+                                @if ($user->role === 'Admin')
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                        {{ $user->role }}
+                                    </span>
+                                @else
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                                        {{ $user->role }}
+                                    </span>
+                                @endif
+                            </td>
                             <td class="text-center text-nowrap">
                                 <div class="action-group">
                                     <button type="button" class="btn-action btn-action-detail" title="Detail"

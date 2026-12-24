@@ -15,10 +15,10 @@ class SettingSeeder extends Seeder
         Setting::updateOrCreate(
             ['id' => 1],
             [
-                'app_name' => 'NiceDash',
-                'copyright' => '© 2026 NiceDash. All rights reserved.',
-                'keywords' => 'NiceDash, dashboard, analytics, admin panel, statistik, laporan bisnis, bootstrap 5',
-                'description' => 'NiceDash Analytics Dashboard untuk memantau statistik kunjungan, pendapatan, konversi, dan performa bisnis secara real-time.',
+                'app_name' => 'Sistem Perpustakaan',
+                'copyright' => '© 2026 Sistem Informasi Perpustakaan. All rights reserved.',
+                'keywords' => 'perpustakaan, sistem informasi perpustakaan, katalog buku, peminjaman, anggota, literasi',
+                'description' => 'Sistem Informasi Perpustakaan untuk mengelola katalog buku, data anggota, sirkulasi peminjaman, pengembalian, dan laporan perpustakaan.',
                 'logo' => null,
             ]
         );
