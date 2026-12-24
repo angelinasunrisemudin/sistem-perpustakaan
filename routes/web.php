@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PublisherController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +23,9 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:Admin')->group(function () {
         Route::resource('/user', UserController::class);
+        Route::resource('/categories', CategoryController::class);
+        Route::resource('/authors', AuthorController::class);
+        Route::resource('/publishers', PublisherController::class);
         Route::get('/setting', [SettingController::class, 'index'])->name('setting.index');
         Route::put('/setting', [SettingController::class, 'update'])->name('setting.update');
     });

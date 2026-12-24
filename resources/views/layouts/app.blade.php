@@ -178,6 +178,30 @@
                                     <span>User</span>
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('categories.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('categories.*') ? 'active' : '' }}"
+                                    data-nav="Kategori">
+                                    <i class="fa-solid fa-tags"></i>
+                                    <span>Kategori</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('authors.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('authors.*') ? 'active' : '' }}"
+                                    data-nav="Penulis">
+                                    <i class="fa-solid fa-feather-pointed"></i>
+                                    <span>Penulis</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('publishers.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('publishers.*') ? 'active' : '' }}"
+                                    data-nav="Penerbit">
+                                    <i class="fa-solid fa-building"></i>
+                                    <span>Penerbit</span>
+                                </a>
+                            </li>
                         @endif
 
                     </ul>
