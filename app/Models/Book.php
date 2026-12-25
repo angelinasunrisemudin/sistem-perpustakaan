@@ -62,6 +62,11 @@ class Book extends Model
         return $this->hasMany(BookCopy::class)->where('status', 'available');
     }
 
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(BookReservation::class);
+    }
+
     /**
      * Scope a query to include total and available copy counts.
      */

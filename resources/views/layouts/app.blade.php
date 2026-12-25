@@ -226,6 +226,30 @@
                                     <span>Eksemplar Buku</span>
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('borrowings.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('borrowings.*') ? 'active' : '' }}"
+                                    data-nav="Peminjaman">
+                                    <i class="fa-solid fa-hand-holding-hand"></i>
+                                    <span>Peminjaman</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('fines.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('fines.*') ? 'active' : '' }}"
+                                    data-nav="Denda">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <span>Denda</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('reservations.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('reservations.*') ? 'active' : '' }}"
+                                    data-nav="Reservasi">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                    <span>Reservasi</span>
+                                </a>
+                            </li>
                         @endif
 
                     </ul>
