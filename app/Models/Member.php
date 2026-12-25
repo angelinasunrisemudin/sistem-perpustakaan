@@ -71,6 +71,11 @@ class Member extends Model
         return $this->hasMany(BookReservation::class);
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(BookReview::class);
+    }
+
     public function isActive(): bool
     {
         if ($this->status !== 'active') {
@@ -108,7 +113,7 @@ class Member extends Model
             $nextNumber = ((int) $matches[1]) + 1;
         }
 
-        return $prefix . str_pad((string) $nextNumber, 3, '0', STR_PAD_LEFT);
+        return $prefix.str_pad((string) $nextNumber, 3, '0', STR_PAD_LEFT);
     }
 
     public function getStatusLabelAttribute(): string

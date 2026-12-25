@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 #[Fillable([
     'category_id',
@@ -65,6 +66,21 @@ class Book extends Model
     public function reservations(): HasMany
     {
         return $this->hasMany(BookReservation::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(BookReview::class);
+    }
+
+    public function visibleReviews(): HasMany
+    {
+        return $this->hasMany(BookReview::class)->where('is_visible', true);
+    }
+
+    public function borrowings(): HasManyThrough
+    {
+        return $this->hasManyThrough(Borrowing::class, BookCopy::class);
     }
 
     /**

@@ -152,6 +152,7 @@
             <div class="sidebar-scroll">
 
                 <div class="sidebar-section">
+                    <div class="sidebar-heading">Menu Umum</div>
                     <ul class="nav-list">
                         <li>
                             <a href="{{ route('dashboard.index') }}"
@@ -161,31 +162,53 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
-                        @if (auth()->user()?->role === 'Admin')
+                        <li>
+                            <a href="{{ route('catalog.index') }}"
+                                class="nav-link-item {{ request()->routeIs('catalog.*') ? 'active' : '' }}"
+                                data-nav="Katalog Buku">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Katalog Buku</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                @if (auth()->user()?->role === 'Anggota')
+                    <div class="sidebar-section">
+                        <div class="sidebar-heading">Layanan Anggota</div>
+                        <ul class="nav-list">
                             <li>
-                                <a href="{{ route('setting.index') }}"
-                                    class="nav-link-item {{ request()->routeIs('setting.*') ? 'active' : '' }}"
-                                    data-nav="Setting">
-                                    <i class="fa-solid fa-gear"></i>
-                                    <span>Setting</span>
+                                <a href="{{ route('member.borrowings.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('member.borrowings.*') ? 'active' : '' }}"
+                                    data-nav="Peminjaman Saya">
+                                    <i class="fa-solid fa-book-reader"></i>
+                                    <span>Peminjaman Saya</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('user.index') }}"
-                                    class="nav-link-item {{ request()->routeIs('user.*') ? 'active' : '' }}"
-                                    data-nav="User">
-                                    <i class="fa-solid fa-user"></i>
-                                    <span>User</span>
+                                <a href="{{ route('member.reservations.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('member.reservations.*') ? 'active' : '' }}"
+                                    data-nav="Reservasi Saya">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                    <span>Reservasi Saya</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('members.index') }}"
-                                    class="nav-link-item {{ request()->routeIs('members.*') ? 'active' : '' }}"
-                                    data-nav="Anggota">
-                                    <i class="fa-solid fa-id-card"></i>
-                                    <span>Anggota</span>
+                                <a href="{{ route('member.fines.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('member.fines.*') ? 'active' : '' }}"
+                                    data-nav="Denda Saya">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <span>Denda Saya</span>
                                 </a>
                             </li>
+                        </ul>
+                    </div>
+                @endif
+
+                @if (auth()->user()?->role === 'Admin')
+                    <div class="sidebar-section">
+                        <div class="sidebar-heading">Administrasi</div>
+                        <ul class="nav-list">
                             <li>
                                 <a href="{{ route('categories.index') }}"
                                     class="nav-link-item {{ request()->routeIs('categories.*') ? 'active' : '' }}"
@@ -227,11 +250,27 @@
                                 </a>
                             </li>
                             <li>
+                                <a href="{{ route('members.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('members.*') ? 'active' : '' }}"
+                                    data-nav="Anggota">
+                                    <i class="fa-solid fa-id-card"></i>
+                                    <span>Anggota</span>
+                                </a>
+                            </li>
+                            <li>
                                 <a href="{{ route('borrowings.index') }}"
                                     class="nav-link-item {{ request()->routeIs('borrowings.*') ? 'active' : '' }}"
                                     data-nav="Peminjaman">
                                     <i class="fa-solid fa-hand-holding-hand"></i>
                                     <span>Peminjaman</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('reservations.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('reservations.*') ? 'active' : '' }}"
+                                    data-nav="Reservasi">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                    <span>Reservasi</span>
                                 </a>
                             </li>
                             <li>
@@ -243,17 +282,40 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('reservations.index') }}"
-                                    class="nav-link-item {{ request()->routeIs('reservations.*') ? 'active' : '' }}"
-                                    data-nav="Reservasi">
-                                    <i class="fa-solid fa-calendar-check"></i>
-                                    <span>Reservasi</span>
+                                <a href="{{ route('reviews.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('reviews.*') ? 'active' : '' }}"
+                                    data-nav="Moderasi Ulasan">
+                                    <i class="fa-solid fa-star-half-stroke"></i>
+                                    <span>Moderasi Ulasan</span>
                                 </a>
                             </li>
-                        @endif
-
-                    </ul>
-                </div>
+                            <li>
+                                <a href="{{ route('reports.inventory') }}"
+                                    class="nav-link-item {{ request()->routeIs('reports.*') ? 'active' : '' }}"
+                                    data-nav="Laporan">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                    <span>Laporan</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('user.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('user.*') ? 'active' : '' }}"
+                                    data-nav="User">
+                                    <i class="fa-solid fa-user"></i>
+                                    <span>User</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('setting.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('setting.*') ? 'active' : '' }}"
+                                    data-nav="Setting">
+                                    <i class="fa-solid fa-gear"></i>
+                                    <span>Setting</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                @endif
 
             </div>
         </aside>

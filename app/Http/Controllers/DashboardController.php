@@ -2,8 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Book;
+use App\Models\BookCopy;
+use App\Models\BookReservation;
+use App\Models\Borrowing;
+use App\Models\Fine;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -14,12 +20,99 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        return view('dashboard.index', [
+        $user = auth()->user();
+        $timezone = 'Asia/Makassar';
+        $today = today($timezone);
+
+        $data = [
             'title' => 'Dashboard',
             'totalUsers' => User::count(),
             'adminCount' => User::where('role', 'Admin')->count(),
             'anggotaCount' => User::where('role', 'Anggota')->count(),
-        ]);
+        ];
+
+        if ($user->role === 'Admin') {
+            $monthlyLabels = [];
+            $monthlyCounts = [];
+
+            for ($i = 5; $i >= 0; $i--) {
+                $month = Carbon::now($timezone)->subMonths($i);
+                $monthlyLabels[] = $month->translatedFormat('M Y');
+                $monthlyCounts[] = Borrowing::query()
+                    ->whereBetween('borrowed_at', [
+                        $month->copy()->startOfMonth(),
+                        $month->copy()->endOfMonth(),
+                    ])
+                    ->count();
+            }
+
+            $data['adminStats'] = [
+                'total_books' => Book::count(),
+                'available_copies' => BookCopy::where('status', 'available')->count(),
+                'borrowed_copies' => BookCopy::where('status', 'borrowed')->count(),
+                'active_borrowings' => Borrowing::whereIn('status', ['borrowed', 'overdue'])->count(),
+                'due_or_overdue_today' => Borrowing::whereIn('status', ['borrowed', 'overdue'])
+                    ->whereDate('due_date', '<=', $today)
+                    ->count(),
+                'unpaid_fines_total' => Fine::where('status', 'unpaid')->sum('amount'),
+                'pending_reservations' => BookReservation::where('status', 'pending')->count(),
+            ];
+            $data['monthlyLabels'] = $monthlyLabels;
+            $data['monthlyCounts'] = $monthlyCounts;
+        } else {
+            $member = $user->member;
+
+            $activeBorrowingsCount = 0;
+            $nearestDueDate = null;
+            $unpaidFinesTotal = 0;
+            $activeReservationsCount = 0;
+            $readyReservationsCount = 0;
+
+            if ($member) {
+                $activeBorrowingsCount = Borrowing::where('member_id', $member->id)
+                    ->whereIn('status', ['borrowed', 'overdue'])
+                    ->count();
+
+                $nearestDueDate = Borrowing::where('member_id', $member->id)
+                    ->whereIn('status', ['borrowed', 'overdue'])
+                    ->orderBy('due_date')
+                    ->value('due_date');
+
+                $unpaidFinesTotal = Fine::where('member_id', $member->id)
+                    ->where('status', 'unpaid')
+                    ->sum('amount');
+
+                $activeReservationsCount = BookReservation::where('member_id', $member->id)
+                    ->whereIn('status', ['pending', 'ready'])
+                    ->count();
+
+                $readyReservationsCount = BookReservation::where('member_id', $member->id)
+                    ->where('status', 'ready')
+                    ->count();
+            }
+
+            $recommendedBooks = Book::query()
+                ->with(['author', 'category'])
+                ->withCopyCounts()
+                ->withCount('borrowings')
+                ->withAvg('visibleReviews as average_rating', 'rating')
+                ->orderByDesc('average_rating')
+                ->orderByDesc('borrowings_count')
+                ->limit(4)
+                ->get();
+
+            $data['memberStats'] = [
+                'has_member' => (bool) $member,
+                'active_borrowings' => $activeBorrowingsCount,
+                'nearest_due_date' => $nearestDueDate ? Carbon::parse($nearestDueDate) : null,
+                'unpaid_fines_total' => $unpaidFinesTotal,
+                'active_reservations' => $activeReservationsCount,
+                'ready_reservations' => $readyReservationsCount,
+            ];
+            $data['recommendedBooks'] = $recommendedBooks;
+        }
+
+        return view('dashboard.index', $data);
     }
 
     public function show()

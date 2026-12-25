@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             BookReservationSeeder::class,
             BorrowingSeeder::class,
             FineSeeder::class,
+            BookReviewSeeder::class,
         ]);
     }
 }
