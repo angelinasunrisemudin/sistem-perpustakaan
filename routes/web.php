@@ -6,6 +6,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\BookCopyController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PublisherController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
@@ -25,6 +26,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:Admin')->group(function () {
         Route::resource('/user', UserController::class);
+        Route::resource('/members', MemberController::class);
         Route::resource('/categories', CategoryController::class);
         Route::resource('/authors', AuthorController::class);
         Route::resource('/publishers', PublisherController::class);

@@ -179,6 +179,14 @@
                                 </a>
                             </li>
                             <li>
+                                <a href="{{ route('members.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('members.*') ? 'active' : '' }}"
+                                    data-nav="Anggota">
+                                    <i class="fa-solid fa-id-card"></i>
+                                    <span>Anggota</span>
+                                </a>
+                            </li>
+                            <li>
                                 <a href="{{ route('categories.index') }}"
                                     class="nav-link-item {{ request()->routeIs('categories.*') ? 'active' : '' }}"
                                     data-nav="Kategori">
