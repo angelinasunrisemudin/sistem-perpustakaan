@@ -1,157 +1,62 @@
-# NiceDash — Laravel Admin Dashboard
+# Sistem Informasi Perpustakaan Sekolah
 
-**NiceDash** adalah aplikasi *starter kit* admin dashboard berbasis **Laravel 13** dan **Bootstrap 5.3** dengan antarmuka responsif, manajemen pengguna berbasis role, pengaturan aplikasi dinamis, serta komponen modal global yang siap pakai untuk pengembangan modul CRUD baru.
+Aplikasi web **Sistem Informasi Perpustakaan Sekolah** berbasis **Laravel 13** dan template **NiceDash (Bootstrap 5.3)** untuk mengelola katalog buku, eksemplar, keanggotaan, peminjaman, pengembalian, denda keterlambatan, reservasi online, ulasan buku, serta laporan perpustakaan.
+
+Proyek ini dibuat sebagai Ujian Akhir Semester (UAS) mata kuliah Pemrograman Web 2 (Laravel 13).
 
 ---
 
 ## Fitur Utama
 
-- **Autentikasi & Otorisasi Berbasis Role**
-  - Halaman login, logout, dan middleware `role` (`Superadmin`, `Admin`).
-  - *Quick Switch User* di topbar untuk mempermudah pengujian antar-role saat pengembangan.
-- **Dashboard & Statistik**
-  - Kartu ringkasan jumlah pengguna (`Total User`, `Superadmin`, `Admin`).
-  - Grafik distribusi pengguna berdasarkan role menggunakan **Chart.js**.
-- **Profil Pengguna**
-  - Halaman lihat profil (`My Profile`) dan ubah profil (`Change User`) termasuk upload avatar dengan *live preview*.
-  - Verifikasi **Kata Sandi Saat Ini** saat mengubah email/kata sandi, aturan kata sandi minimal 8 karakter (huruf & angka), serta invalidasi sesi perangkat lain.
-- **Manajemen User (Khusus `Superadmin`)**
-  - CRUD lengkap (Create, Read, Edit, Show, Delete) dengan **DataTables**, validasi client-side **Parsley.js**, dan validasi server-side berbahasa Indonesia.
-  - Upload avatar ke `storage/app/public/avatars` dengan pembersihan file lama otomatis.
-- **Pengaturan Aplikasi (`Setting`)**
-  - Pengelolaan nama aplikasi, copyright, keywords, deskripsi, dan logo secara dinamis untuk seluruh layout (`app` & `guest`).
-- **Komponen UI & Aset Lokal**
-  - Modal global `#detailModal` (ukuran dinamis: `sm`, `md`, `lg`, `xl`, `fullscreen`) dan `#deleteModal` di `resources/views/layouts/app.blade.php`.
-  - Notifikasi flash message otomatis menggunakan **SweetAlert2**.
-  - Seluruh library frontend tersimpan lokal di `public/vendor/` (hybrid dengan Google Fonts `Plus Jakarta Sans`).
-- **Keamanan Dasar**
-  - HTTP Security Headers melalui `SecurityHeadersMiddleware` (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, dan `HSTS` pada HTTPS).
-  - Penanganan error aman menggunakan `report($e)` tanpa mengekspos detail exception internal ke pengguna.
+### 1. Administrator / Pustakawan (`Admin`)
+- **Dashboard & Statistik**: Ringkasan data koleksi, anggota, peminjaman aktif, denda, dan grafik visualisasi.
+- **Master Data Katalog**: Manajemen Kategori (`categories`), Penulis (`authors`), dan Penerbit (`publishers`).
+- **Koleksi Buku**: Manajemen Data Buku (`books`) dan Eksemplar Buku (`book_copies`).
+- **Keanggotaan**: Pendaftaran dan pengelolaan data anggota perpustakaan (`members`).
+- **Sirkulasi & Transaksi**: Peminjaman & pengembalian buku (`borrowings`), perpanjangan waktu pinjam, serta perhitungan denda otomatis (`fines`).
+- **Reservasi & Moderasi**: Pengelolaan reservasi buku online (`book_reservations`) dan moderasi ulasan buku (`book_reviews`).
+- **Laporan**: Laporan koleksi, sirkulasi peminjaman, denda, inventaris, dan buku populer.
+- **Pengaturan & User**: Manajemen pengguna serta pengaturan dinamis aplikasi (nama aplikasi, copyright, keywords, deskripsi, dan logo).
+
+### 2. Anggota / Siswa (`Member`)
+- **Katalog Buku**: Melihat dan mencari koleksi buku perpustakaan beserta detailnya.
+- **Reservasi Buku Online**: Melakukan reservasi buku yang tersedia atau sedang dipinjam.
+- **Riwayat Peminjaman & Denda**: Memantau status peminjaman dan denda pribadi.
+- **Ulasan Buku**: Memberikan ulasan dan rating pada buku yang tersedia.
 
 ---
 
-## Teknologi & Library
+## Struktur Database (10 Tabel Baru)
 
-| Kategori | Paket / Versi |
+Selain tabel bawaan `users` dan `settings`, sistem ini memiliki 10 tabel utama:
+1. `categories` — Kategori buku
+2. `authors` — Data penulis buku
+3. `publishers` — Data penerbit buku
+4. `books` — Katalog informasi buku
+5. `book_copies` — Manajemen eksemplar / stok fisik buku
+6. `members` — Data anggota perpustakaan
+7. `borrowings` — Transaksi peminjaman dan pengembalian
+8. `fines` — Catatan dan perhitungan denda keterlambatan
+9. `book_reservations` — Reservasi buku online
+10. `book_reviews` — Ulasan dan rating buku dari anggota
+
+---
+
+## Teknologi & Konfigurasi
+
+| Kategori | Teknologi / Konfigurasi |
 | :--- | :--- |
-| **Backend** | PHP `^8.3`, Laravel `^13.17` |
-| **Frontend UI** | Bootstrap `5.3.3`, Font Awesome `6.7.2`, Google Fonts (`Plus Jakarta Sans`) |
-| **Interaksi & Tabel** | jQuery `3.7.1`, DataTables `2.2.1` (Bootstrap 5), Select2 `4.1.0-rc.0` |
-| **Visualisasi & UX** | Chart.js `4.4.4`, SweetAlert2 `11.26.26`, Parsley.js `2.9.2` |
-| **Testing & Tooling** | Pest `^5.3`, Laravel Pint `^1.27` |
-
----
-
-## Persyaratan Sistem
-
-- PHP >= 8.3 (dengan ekstensi standar Laravel: `mbstring`, `openssl`, `pdo`, `fileinfo`, dll.)
-- Composer >= 2.x
-- Database: SQLite (default), MySQL/MariaDB, atau PostgreSQL
-- Node.js & NPM (opsional, hanya diperlukan jika ingin menggunakan Vite)
+| **Backend** | PHP `>= 8.3`, Laravel `13` |
+| **Frontend UI** | Template NiceDash (Bootstrap `5.3.3`, Font Awesome, Chart.js, DataTables, SweetAlert2) |
+| **Database** | SQLite (default) |
+| **Lokalisasi** | Bahasa Indonesia (`id`), Timezone `Asia/Makassar` |
+| **Dokumentasi** | `PRD.md` (termasuk ERD Mermaid), `rule.MD`, `task_1` – `task_6` |
 
 ---
 
 ## Instalasi & Menjalankan Aplikasi
 
-1. **Clone repository & masuk ke direktori proyek**
+1. **Clone repository & masuk ke folder proyek**
    ```bash
-   git clone <url-repository>
-   cd laravel-nicedash
-   ```
-
-2. **Install dependensi Composer**
-   ```bash
-   composer install
-   ```
-
-3. **Salin file environment dan generate application key**
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
-
-4. **Konfigurasi database di `.env`**  
-   Secara default aplikasi menggunakan SQLite. Jika memakai SQLite, pastikan file database tersedia:
-   ```bash
-   touch database/database.sqlite
-   ```
-   *(Atau ubah `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` sesuai database Anda.)*
-
-5. **Jalankan migrasi & seeder**
-   ```bash
-   php artisan migrate --seed
-   ```
-
-6. **Buat symbolic link storage (untuk avatar & logo)**
-   ```bash
-   php artisan storage:link
-   ```
-
-7. **Jalankan server pengembangan**
-   ```bash
-   php artisan serve
-   ```
-   Akses aplikasi di `http://localhost:8000`.
-
----
-
-## Akun Bawaan (Seeder)
-
-Setelah menjalankan `php artisan migrate --seed`, akun berikut tersedia untuk login:
-
-| Role | Email | Kata Sandi |
-| :--- | :--- | :--- |
-| **Superadmin** | `superadmin@gmail.com` | `123` |
-| **Admin** | `admin@gmail.com` | `123` |
-
-> **Catatan:** Segera ganti kata sandi bawaan sebelum aplikasi digunakan di lingkungan produksi.
-
----
-
-## Struktur Direktori Utama
-
-```text
-app/
-├── Http/
-│   ├── Controllers/
-│   │   ├── AuthController.php        # Login, logout, switch user
-│   │   ├── DashboardController.php   # Dashboard, profil & ubah profil
-│   │   ├── SettingController.php     # Pengaturan aplikasi & logo
-│   │   └── UserController.php        # CRUD User (khusus Superadmin)
-│   └── Middleware/
-│       ├── RoleMiddleware.php        # Pembatasan akses berdasarkan role
-│       └── SecurityHeadersMiddleware.php # HTTP security headers global
-├── Models/
-│   ├── Setting.php
-│   └── User.php
-public/
-├── css/style.css                     # Stylesheet utama NiceDash
-├── js/app.js                         # Sidebar, DataTables auto-init, dll.
-└── vendor/                           # Library CSS/JS & webfonts lokal
-resources/views/
-├── auth/login.blade.php
-├── dashboard/                        # index, show, edit
-├── layouts/                          # app.blade.php, guest.blade.php
-├── setting/index.blade.php
-└── user/                             # index, create, edit, show
-```
-
----
-
-## Panduan Membuat Modul CRUD Baru
-
-Standar penulisan modul CRUD (Controller, validasi, upload file, DataTables, Parsley.js, serta penggunaan `#detailModal` dan `#deleteModal` global) terdokumentasi di [rule.MD](rule.MD).
-
----
-
-## Pengujian
-
-```bash
-php artisan test
-```
-
----
-
-## Lisensi
-
-Aplikasi ini dirilis di bawah lisensi [MIT](https://opensource.org/licenses/MIT).
+   git clone <url-repository-github-kamu>
+   cd sistem-perpustakaan
