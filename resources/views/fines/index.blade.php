@@ -50,6 +50,11 @@
                                         data-size="lg">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>
+                                    <a href="{{ route('fines.receipt', $fine->id) }}" target="_blank"
+                                        rel="noopener noreferrer" class="btn-action btn-action-detail" title="Struk"
+                                        aria-label="Cetak Struk Denda">
+                                        <i class="fa-solid fa-print"></i>
+                                    </a>
                                     @if ($fine->status === 'unpaid')
                                         <form action="{{ route('fines.pay', $fine->id) }}" method="post"
                                             class="d-inline">

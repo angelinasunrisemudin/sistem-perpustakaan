@@ -97,6 +97,32 @@ class BorrowingController extends Controller
     }
 
     /**
+     * Display a printable receipt for the specified borrowing.
+     */
+    public function receipt(Borrowing $borrowing)
+    {
+        $user = auth()->user();
+
+        if (! $user) {
+            abort(403);
+        }
+
+        if (! in_array($user->role, ['Admin', 'Pustakawan'], true)) {
+            $member = $user->member;
+
+            if (! $member || (int) $borrowing->member_id !== (int) $member->id) {
+                abort(403, 'Anda tidak memiliki akses untuk mencetak struk peminjaman ini.');
+            }
+        }
+
+        $borrowing->load(['member.user', 'bookCopy.book', 'processor', 'fines']);
+
+        return view('borrowings.receipt', [
+            'borrowing' => $borrowing,
+        ]);
+    }
+
+    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Borrowing $borrowing)

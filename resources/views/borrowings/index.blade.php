@@ -57,6 +57,11 @@
                                         data-title="Detail Peminjaman" data-size="lg">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>
+                                    <a href="{{ route('borrowings.receipt', $borrowing->id) }}" target="_blank"
+                                        rel="noopener noreferrer" class="btn-action btn-action-detail" title="Struk"
+                                        aria-label="Cetak Struk Peminjaman">
+                                        <i class="fa-solid fa-print"></i>
+                                    </a>
                                     @if ($borrowing->isActive())
                                         <button type="button" class="btn-action btn-action-edit btn-return-borrowing"
                                             title="Kembalikan Buku" aria-label="Kembalikan Buku"

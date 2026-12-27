@@ -43,6 +43,11 @@ Route::middleware('auth')->group(function () {
         Route::patch('/reservasi-saya/{reservation}/cancel', [MemberPortalController::class, 'cancelReservation'])->name('member.reservations.cancel');
     });
 
+    Route::middleware('role:Admin,Anggota')->group(function () {
+        Route::get('/borrowings/{borrowing}/receipt', [BorrowingController::class, 'receipt'])->name('borrowings.receipt');
+        Route::get('/fines/{fine}/receipt', [FineController::class, 'receipt'])->name('fines.receipt');
+    });
+
     Route::middleware('role:Admin')->group(function () {
         Route::resource('/user', UserController::class);
         Route::resource('/members', MemberController::class);

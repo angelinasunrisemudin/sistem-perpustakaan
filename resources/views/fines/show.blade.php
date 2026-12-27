@@ -59,3 +59,11 @@
         </tr>
     </tbody>
 </table>
+
+<div class="mt-3 text-end">
+    <a href="{{ route('fines.receipt', $fine->id) }}" target="_blank" rel="noopener noreferrer"
+        class="btn btn-brand btn-sm">
+        <i class="fa-solid fa-print"></i>
+        <span>Struk</span>
+    </a>
+</div>

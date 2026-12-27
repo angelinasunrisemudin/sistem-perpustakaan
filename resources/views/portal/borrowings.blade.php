@@ -27,6 +27,7 @@
                             <th>Jatuh Tempo (WITA)</th>
                             <th>Sisa / Keterlambatan</th>
                             <th>Status</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -67,6 +68,13 @@
                                         {{ $borrowing->status_label }}
                                     </span>
                                 </td>
+                                <td class="text-center text-nowrap">
+                                    <a href="{{ route('borrowings.receipt', $borrowing->id) }}" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary"
+                                        title="Cetak Struk Peminjaman">
+                                        <i class="fa-solid fa-print me-1"></i>Struk
+                                    </a>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -88,6 +96,7 @@
                             <th>Tanggal Kembali</th>
                             <th>Kondisi Kembali</th>
                             <th>Status</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -103,6 +112,13 @@
                                     <span class="badge {{ $borrowing->status_badge_class }}">
                                         {{ $borrowing->status_label }}
                                     </span>
+                                </td>
+                                <td class="text-center text-nowrap">
+                                    <a href="{{ route('borrowings.receipt', $borrowing->id) }}" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary"
+                                        title="Cetak Struk Peminjaman">
+                                        <i class="fa-solid fa-print me-1"></i>Struk
+                                    </a>
                                 </td>
                             </tr>
                         @endforeach

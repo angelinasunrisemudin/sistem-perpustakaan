@@ -99,6 +99,32 @@ class FineController extends Controller
     }
 
     /**
+     * Display a printable receipt for the specified fine.
+     */
+    public function receipt(Fine $fine)
+    {
+        $user = auth()->user();
+
+        if (! $user) {
+            abort(403);
+        }
+
+        if (! in_array($user->role, ['Admin', 'Pustakawan'], true)) {
+            $member = $user->member;
+
+            if (! $member || (int) $fine->member_id !== (int) $member->id) {
+                abort(403, 'Anda tidak memiliki akses untuk mencetak struk denda ini.');
+            }
+        }
+
+        $fine->load(['borrowing.bookCopy.book', 'member.user', 'paidBy']);
+
+        return view('fines.receipt', [
+            'fine' => $fine,
+        ]);
+    }
+
+    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Fine $fine)

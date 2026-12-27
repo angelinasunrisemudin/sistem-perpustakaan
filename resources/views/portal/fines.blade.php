@@ -57,6 +57,7 @@
                             <th>Nominal</th>
                             <th>Status</th>
                             <th>Tanggal Bayar</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -74,6 +75,13 @@
                                     </span>
                                 </td>
                                 <td class="text-nowrap">{{ $fine->paid_at?->timezone('Asia/Makassar')->translatedFormat('d M Y, H:i') ?? '-' }}</td>
+                                <td class="text-center text-nowrap">
+                                    <a href="{{ route('fines.receipt', $fine->id) }}" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary"
+                                        title="Cetak Struk Denda">
+                                        <i class="fa-solid fa-print me-1"></i>Struk
+                                    </a>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
